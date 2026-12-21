@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" role="img" aria-labelledby="title desc">
+<title id="title">Excavadora hidráulica de orugas</title><desc id="desc">Ilustración técnica original de una excavadora hidráulica amarilla sin marcas comerciales.</desc>
+<defs>
+<linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe078"/><stop offset=".42" stop-color="#e7ad25"/><stop offset="1" stop-color="#9d6810"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#657b8b"/><stop offset="1" stop-color="#182a38"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bdcf3" stop-opacity=".85"/><stop offset="1" stop-color="#153b54" stop-opacity=".95"/></linearGradient>
+<linearGradient id="track" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#526575"/><stop offset="1" stop-color="#17232d"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<ellipse cx="690" cy="720" rx="530" ry="45" fill="#02070d" opacity=".62" filter="url(#shadow)"/>
+<ellipse cx="690" cy="710" rx="480" ry="24" fill="#4db8e8" opacity=".12"/>
+<path d="M255 615 Q255 560 325 548 L850 548 Q930 550 957 615 L950 680 Q935 730 870 735 L340 735 Q270 728 250 675Z" fill="#101c27" stroke="#8295a3" stroke-width="12"/>
+<path d="M282 623 Q295 580 345 578 L850 578 Q905 580 923 625 L918 671 Q905 704 860 708 L348 708 Q298 704 280 667Z" fill="url(#track)" stroke="#293e4d" stroke-width="9"/>
+<g fill="#8b9aa4" stroke="#263846" stroke-width="8"><circle cx="355" cy="644" r="57"/><circle cx="475" cy="644" r="43"/><circle cx="585" cy="644" r="43"/><circle cx="695" cy="644" r="43"/><circle cx="805" cy="644" r="43"/><circle cx="872" cy="644" r="53"/></g>
+<g fill="#263744"><circle cx="355" cy="644" r="18"/><circle cx="475" cy="644" r="15"/><circle cx="585" cy="644" r="15"/><circle cx="695" cy="644" r="15"/><circle cx="805" cy="644" r="15"/><circle cx="872" cy="644" r="18"/></g>
+<path d="M290 598 L905 598 M290 691 L905 691" stroke="#b4c0c8" stroke-width="5" stroke-dasharray="28 15" opacity=".55"/>
+<path d="M330 555 L360 490 Q390 460 465 460 L830 465 Q885 475 900 535 L878 580 L340 580Z" fill="url(#steel)" stroke="#a5b4bf" stroke-width="7"/>
+<path d="M400 470 L820 470 L855 535 L385 535Z" fill="#253b4b"/>
+<path d="M390 470 Q400 385 475 350 L750 350 Q825 365 850 445 L825 520 L390 520Z" fill="url(#yellow)" stroke="#f6cf68" stroke-width="7"/>
+<path d="M390 458 Q410 398 470 380 L510 380 L495 500 L385 500Z" fill="#b77d16" opacity=".75"/>
+<path d="M738 370 L812 390 L835 470 L770 492 L730 450Z" fill="#263b49" opacity=".8"/>
+<g stroke="#273d4b" stroke-width="8"><path d="M760 410 L810 425 M754 430 L816 445 M750 450 L820 465 M750 470 L815 485"/></g>
+<path d="M535 355 L555 235 Q565 205 602 202 L700 210 Q735 220 746 257 L760 370 L700 390 L545 390Z" fill="#263d4d" stroke="#d7a52b" stroke-width="12"/>
+<path d="M575 244 Q580 224 605 224 L672 230 L687 350 L558 350Z" fill="url(#glass)" stroke="#9fc7d7" stroke-width="7"/>
+<path d="M698 234 Q724 242 728 270 L740 352 L704 352Z" fill="url(#glass)" stroke="#9fc7d7" stroke-width="7"/>
+<path d="M584 240 L570 348 M690 235 L700 352" stroke="#d8e4ea" stroke-width="5" opacity=".55"/>
+<path d="M550 365 L750 365 L752 390 L545 390Z" fill="#e7b12d"/>
+<circle cx="790" cy="365" r="47" fill="#8d6519" stroke="#f4c44c" stroke-width="12"/>
+<path d="M790 350 L915 180 Q932 157 960 170 L1008 195 Q1028 208 1009 230 L865 422 Q843 445 820 425 L780 393Z" fill="url(#yellow)" stroke="#f8d36e" stroke-width="9"/>
+<path d="M855 388 L965 225" stroke="#9c6a16" stroke-width="13" opacity=".55"/>
+<circle cx="987" cy="211" r="31" fill="#9b6c18" stroke="#f3c34d" stroke-width="9"/>
+<path d="M1002 205 L1150 335 Q1170 355 1154 378 L1120 411 Q1098 427 1078 408 L958 272 Q941 250 961 229Z" fill="url(#yellow)" stroke="#f8d36e" stroke-width="8"/>
+<path d="M1120 385 L1205 420 Q1232 432 1225 461 L1194 535 Q1184 558 1160 548 L1105 516 L1080 455Z" fill="#526878" stroke="#a9b8c1" stroke-width="9"/>
+<path d="M1105 510 L1160 548 L1145 575 L1120 561 L1105 581 L1085 560Z" fill="#a9b7bf" stroke="#516575" stroke-width="6"/>
+<g fill="none" stroke-linecap="round"><path d="M820 390 L910 260" stroke="#344c5c" stroke-width="28"/><path d="M830 382 L915 260" stroke="#d9e1e5" stroke-width="9"/><path d="M955 255 L1060 350" stroke="#344c5c" stroke-width="24"/><path d="M960 260 L1065 350" stroke="#d9e1e5" stroke-width="8"/><path d="M1010 290 L1120 410" stroke="#344c5c" stroke-width="18"/><path d="M1015 295 L1125 410" stroke="#d9e1e5" stroke-width="6"/></g>
+<g fill="none" stroke="#172c3a" stroke-width="8"><path d="M825 350 Q900 265 940 220 Q965 190 990 220"/><path d="M840 365 Q920 290 950 245 Q978 218 1005 245"/><path d="M980 245 Q1040 280 1085 350"/></g>
+<path d="M450 510 L820 510" stroke="#ffe28a" stroke-width="5" opacity=".7"/><path d="M300 755 L1040 755" stroke="#42b9e9" stroke-width="3" opacity=".35"/>
+<g fill="#5dcaf0" opacity=".75"><circle cx="210" cy="250" r="4"/><circle cx="1190" cy="170" r="4"/><circle cx="1080" cy="650" r="4"/></g>
+<g stroke="#4bbce8" stroke-width="2" opacity=".25" fill="none"><path d="M160 300 H300 V340 M1120 120 H1240 V200 M1050 690 H1220 V640"/></g>
+</svg>
