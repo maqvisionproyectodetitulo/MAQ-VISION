@@ -121,81 +121,38 @@ export default function HydraulicCircuit() {
             <b>ESQUEMA FUNCIONAL DEL CIRCUITO</b>
             <span>REPRESENTACIÓN CONCEPTUAL · NO A ESCALA</span>
           </div>
-          <div className="circuit-svg-wrap">
-            <svg className={isMoving ? 'circuit-svg flow-on' : 'circuit-svg'} viewBox="0 0 1000 540" role="img" aria-label="Esquema educativo de un circuito hidráulico con depósito, bomba, válvula de alivio, distribuidora y cilindro de doble efecto">
-              <defs>
-                <marker id="hyd-arrow-pressure" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#42bce9" /></marker>
-                <marker id="hyd-arrow-return" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#d5a943" /></marker>
-              </defs>
-
-              {/* Succión: depósito -> bomba */}
-              <path className="hyd-pipe hyd-suction" d="M145 405 V455 H275 V350" />
-              {/* Presión: bomba -> distribuidora */}
-              <path className="hyd-pipe hyd-pressure" d="M325 300 V175 H515" markerEnd="url(#hyd-arrow-pressure)" />
-              {/* Derivación de alivio: presión -> depósito */}
-              <path className="hyd-pipe hyd-return" d="M420 175 V95 H185 V355" markerEnd="url(#hyd-arrow-return)" />
-              {/* Líneas A y B hacia cilindro */}
-              <path className="hyd-pipe hyd-pressure hyd-work-a" d="M625 185 H760 V205" markerEnd="url(#hyd-arrow-pressure)" />
-              <path className="hyd-pipe hyd-return hyd-work-b" d="M625 265 H715 V300 H760" markerEnd="url(#hyd-arrow-return)" />
-              {/* Retorno T: distribuidora -> filtro -> enfriador -> depósito */}
-              <path className="hyd-pipe hyd-return" d="M570 325 V425 H815 V455 H145 V390" markerEnd="url(#hyd-arrow-return)" />
-              <path className="hyd-pipe hyd-return" d="M815 425 V455" />
-
-              <g className="hyd-flow-particles">
-                <circle r="5"><animateMotion dur="2.5s" repeatCount="indefinite" path="M325 300 V175 H515" /></circle>
-                <circle r="5"><animateMotion dur="2.8s" repeatCount="indefinite" path="M625 185 H760 V205" /></circle>
-                <circle r="5"><animateMotion dur="3s" repeatCount="indefinite" path="M625 265 H715 V300 H760" /></circle>
-                <circle r="5"><animateMotion dur="3.5s" repeatCount="indefinite" path="M570 325 V425 H815 V455 H145" /></circle>
-              </g>
-
-              <g className={'hyd-symbol '+(selected === 'tank' ? 'is-selected' : '')} onClick={() => setSelected('tank')} role="button" tabIndex={0} aria-label="Seleccionar depósito" onKeyDown={(event) => event.key === 'Enter' && setSelected('tank')}>
-                <rect x="75" y="355" width="140" height="75" rx="8" />
-                <path d="M92 380 H198 M92 390 H198" />
-                <text x="145" y="415" textAnchor="middle">DEPÓSITO</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'suction' ? 'is-selected' : '')} onClick={() => setSelected('suction')} role="button" tabIndex={0} aria-label="Seleccionar filtro de succión" onKeyDown={(event) => event.key === 'Enter' && setSelected('suction')}>
-                <rect x="245" y="435" width="60" height="40" rx="5" />
-                <path d="M253 443 L297 467 M297 443 L253 467" />
-                <text x="275" y="495" textAnchor="middle">SUCCIÓN</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'pump' ? 'is-selected' : '')} onClick={() => setSelected('pump')} role="button" tabIndex={0} aria-label="Seleccionar bomba hidráulica" onKeyDown={(event) => event.key === 'Enter' && setSelected('pump')}>
-                <circle cx="325" cy="325" r="34" />
-                <path d="M310 340 L342 325 L310 310 Z" />
-                <text x="325" y="380" textAnchor="middle">BOMBA</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'relief' ? 'is-selected' : '')} onClick={() => setSelected('relief')} role="button" tabIndex={0} aria-label="Seleccionar válvula limitadora de presión" onKeyDown={(event) => event.key === 'Enter' && setSelected('relief')}>
-                <rect x="375" y="70" width="90" height="50" rx="5" />
-                <path d="M390 108 L450 82 M435 82 L450 82 L450 97" />
-                <text x="420" y="58" textAnchor="middle">ALIVIO</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'valve' ? 'is-selected' : '')} onClick={() => setSelected('valve')} role="button" tabIndex={0} aria-label="Seleccionar válvula distribuidora" onKeyDown={(event) => event.key === 'Enter' && setSelected('valve')}>
-                <rect x="515" y="145" width="110" height="150" rx="6" />
-                <path d="M570 145 V295 M515 220 H625 M530 205 L555 180 M585 260 L610 235" />
-                <text x="570" y="315" textAnchor="middle">DISTRIBUIDORA</text>
-                <text x="525" y="135">P</text><text x="605" y="135">A</text><text x="605" y="310">B</text><text x="550" y="345">T</text>
-              </g>
-              <g className="hyd-symbol hyd-cylinder" onClick={() => setSelected('cylinder')} role="button" tabIndex={0} aria-label="Seleccionar cilindro de doble efecto" onKeyDown={(event) => event.key === 'Enter' && setSelected('cylinder')}>
-                <rect x="760" y="175" width="155" height="130" rx="9" />
-                <path d={direction === 'extend' ? 'M775 190 H885 V290 H775 Z M830 190 V290 M830 240 H965' : 'M775 190 H885 V290 H775 Z M860 190 V290 M860 240 H965'} />
-                <text x="837" y="330" textAnchor="middle">{operation === 'idle' ? 'CILINDRO' : actuatorNames[operation].toUpperCase()}</text>
-                <text x="837" y="348" textAnchor="middle">DOBLE EFECTO</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'returnFilter' ? 'is-selected' : '')} onClick={() => setSelected('returnFilter')} role="button" tabIndex={0} aria-label="Seleccionar filtro de retorno" onKeyDown={(event) => event.key === 'Enter' && setSelected('returnFilter')}>
-                <rect x="690" y="405" width="85" height="45" rx="5" />
-                <path d="M700 415 L765 440 M765 415 L700 440" />
-                <text x="732" y="475" textAnchor="middle">FILTRO</text>
-              </g>
-              <g className={'hyd-symbol '+(selected === 'cooler' ? 'is-selected' : '')} onClick={() => setSelected('cooler')} role="button" tabIndex={0} aria-label="Seleccionar enfriador" onKeyDown={(event) => event.key === 'Enter' && setSelected('cooler')}>
-                <rect x="825" y="405" width="90" height="45" rx="5" />
-                <path d="M840 415 V440 M855 415 V440 M870 415 V440 M885 415 V440" />
-                <text x="870" y="475" textAnchor="middle">ENFRIADOR</text>
-              </g>
-
-              <text className="hyd-line-label" x="350" y="155">LÍNEA DE PRESIÓN</text>
-              <text className="hyd-line-label hyd-label-return" x="360" y="445">LÍNEA DE RETORNO</text>
-              <text className="hyd-port-label" x="660" y="175">A</text>
-              <text className="hyd-port-label" x="660" y="285">B</text>
-            </svg>
+          <div className="circuit-svg-wrap circuit-image-wrap">
+            <div className="circuit-image-stage">
+              <img
+                className="circuit-reference-image"
+                src={`${import.meta.env.BASE_URL}circuito-simbologia.png`}
+                alt="Diagrama de circuito hidráulico completo con simbología normalizada ISO 1219 y tabla de componentes."
+              />
+              <svg
+                className={isMoving ? 'circuit-flow-overlay flow-on' : 'circuit-flow-overlay'}
+                viewBox="0 0 1536 1024"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-label="Animación ilustrativa del recorrido del fluido sobre el diagrama hidráulico"
+              >
+                <defs>
+                  <filter id="flow-glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                {/* Alimentación desde la bomba hasta la entrada P de la válvula distribuidora. */}
+                <path className="flow-route flow-pressure-route" d="M220 730 V500 H380 V665 H690 V540 V455" />
+                {/* Puerto A: alimentación de la cámara de fondo del cilindro. */}
+                <path className={isMoving && direction === 'extend' ? 'flow-route flow-pressure-route route-active' : 'flow-route flow-pressure-route'} d="M670 455 V355 V290 H640 V230" />
+                {/* Puerto B: alimentación de la cámara del lado del vástago. */}
+                <path className={isMoving && direction === 'retract' ? 'flow-route flow-pressure-route route-active' : 'flow-route flow-pressure-route'} d="M800 455 V355 V230" />
+                {/* Retorno desde T hacia filtro, enfriador y depósito. */}
+                <path className="flow-route flow-return-route" d="M735 540 V660 H980 V880 H650 H450 V930 H420" />
+                <g className="flow-particles">
+                  <circle r="8"><animateMotion dur="5s" repeatCount="indefinite" path="M220 730 V500 H380 V665 H690 V540 V455"/></circle>
+                  <circle r="7"><animateMotion dur="3.5s" repeatCount="indefinite" path={direction === 'extend' ? "M670 455 V355 V290 H640 V230" : "M800 455 V355 V230"}/></circle>
+                  <circle r="7"><animateMotion dur="5.5s" repeatCount="indefinite" path="M735 540 V660 H980 V880 H650 H450 V930 H420"/></circle>
+                </g>
+              </svg>
+            </div>
           </div>
           <div className="circuit-legend">
             <span><i className="legend-pressure" /> Presión / alimentación</span>
