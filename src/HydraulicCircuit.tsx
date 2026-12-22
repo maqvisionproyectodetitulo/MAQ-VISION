@@ -125,7 +125,7 @@ export default function HydraulicCircuit() {
             <div className="circuit-image-stage">
               <img
                 className="circuit-reference-image"
-                src={`${import.meta.env.BASE_URL}circuito-simbologia.png`}
+                src={`${import.meta.env.BASE_URL}corregido.png`}
                 alt="Diagrama de circuito hidráulico completo con simbología normalizada ISO 1219 y tabla de componentes."
               />
               <svg
