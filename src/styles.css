@@ -80,14 +80,14 @@
 .circuit-image-stage{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#f7f9fb}
 .circuit-reference-image{display:block;width:100%;height:100%;object-fit:contain}
 .circuit-flow-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.flow-route{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.28;vector-effect:non-scaling-stroke}
+.flow-route{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.34;vector-effect:non-scaling-stroke}
 .flow-pressure-route{stroke:#24b9ee}
 .flow-return-route{stroke:#e1ae3e}
-.flow-route.route-active{opacity:.62;stroke-width:11}
-.flow-on .flow-route{stroke-dasharray:18 22;animation:maq-flow-dash 1.15s linear infinite;opacity:.72}
+.flow-route.route-active{opacity:.72;stroke-width:3.8}
+.flow-on .flow-route{stroke-dasharray:7 13;animation:maq-flow-dash 1.15s linear infinite;opacity:.82}
 .flow-on .flow-return-route{animation-duration:1.6s}
 .flow-particles{display:none;filter:url(#flow-glow)}
 .flow-on .flow-particles{display:block}
-.flow-particles circle{fill:#c9f5ff;stroke:#36c8f4;stroke-width:2}
+.flow-particles circle{fill:#d8f8ff;stroke:#36c8f4;stroke-width:1}
 @keyframes maq-flow-dash{to{stroke-dashoffset:-80}}
 @media(max-width:700px){.circuit-image-stage{min-width:620px}.circuit-image-wrap{overflow-x:auto!important}}
