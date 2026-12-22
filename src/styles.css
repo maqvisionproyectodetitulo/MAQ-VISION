@@ -18,3 +18,58 @@
 .explorer-image-label,.explorer-development{position:absolute;z-index:2;bottom:13px;left:14px;padding:7px 9px;border:1px solid #31536a;border-radius:4px;background:#081521dd;color:#9bb5c5;font-size:8px;letter-spacing:1px}
 .explorer-development{left:auto;right:14px;color:#e3b64b;border-color:#725b2a}
 @media(max-width:720px){.machine-photo{height:180px}.explorer-image-stage{height:330px}.explorer-image-stage img{height:82%;width:100%}.explorer-image-label,.explorer-development{font-size:7px;bottom:8px}.explorer-image-label{left:7px}.explorer-development{right:7px}}
+
+
+/* MAQ-VISION · laboratorio hidráulico ampliado */
+.circuit-control-panel{display:flex;align-items:end;gap:16px;flex-wrap:wrap;padding:15px;background:#0e1c2a;border:1px solid #1d3346;border-radius:8px}
+.circuit-control-group{display:flex;flex-direction:column;gap:7px;min-width:190px}
+.circuit-control-group>label{font-size:8px;letter-spacing:1px;color:#71899d;font-weight:700}
+.circuit-control-group select{background:#101f2e;color:#dce7ee;border:1px solid #293d50;border-radius:5px;padding:10px 12px;font-size:10px;min-width:220px}
+.circuit-toggle{display:flex;gap:6px}
+.circuit-toggle button{display:inline-flex;align-items:center;gap:6px;background:#122638;border:1px solid #294257;color:#91a8b8;border-radius:5px;padding:9px 11px;font-size:9px}
+.circuit-toggle button.selected{background:#123b52;border-color:#2b9ecb;color:#70d2f4}
+.circuit-toggle button:disabled,.circuit-actions button:disabled{opacity:.4;cursor:not-allowed}
+.circuit-control-panel .circuit-actions{margin-left:auto}
+.circuit-svg-wrap{width:100%;overflow-x:auto;background:radial-gradient(ellipse at 50% 40%,#112a3c,#0b1724 72%)}
+.circuit-svg{display:block;width:100%;min-width:650px;height:auto;min-height:0;padding:12px 10px;background:transparent}
+.hyd-pipe{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hyd-pressure{stroke:#278ebc}
+.hyd-return{stroke:#b48a34}
+.hyd-suction{stroke:#7895a9;stroke-dasharray:5 5}
+.hyd-symbol{cursor:pointer;outline:none}
+.hyd-symbol rect,.hyd-symbol circle{fill:#142b3d;stroke:#45647a;stroke-width:2;transition:fill .18s,stroke .18s,filter .18s}
+.hyd-symbol path{fill:none;stroke:#a9c0cf;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.hyd-symbol text{fill:#8bd9f5;font-size:12px;font-weight:700;letter-spacing:.5px;pointer-events:none}
+.hyd-symbol:hover rect,.hyd-symbol:hover circle,.hyd-symbol.is-selected rect,.hyd-symbol.is-selected circle{fill:#17415a;stroke:#54c8f1;stroke-width:3;filter:drop-shadow(0 0 7px #1c8dbb66)}
+.hyd-symbol.is-selected text{fill:#b5edff}
+.hyd-cylinder rect{fill:#192f40}
+.hyd-line-label{fill:#55c8ef;font-size:12px;font-weight:700;letter-spacing:1px}
+.hyd-label-return{fill:#d7b45e}
+.hyd-port-label{fill:#d9e5ed;font-size:13px;font-weight:700}
+.hyd-flow-particles{display:none;fill:#c2f1ff;filter:drop-shadow(0 0 5px #35b9ef)}
+.flow-on .hyd-flow-particles{display:block}
+.flow-on .hyd-pressure{stroke-dasharray:12 9;animation:pipe-flow 1.15s linear infinite}
+.flow-on .hyd-return{stroke-dasharray:10 9;animation:pipe-flow 1.55s linear infinite}
+.hydraulic-detail-section{padding:11px 0;border-top:1px solid #1e3345}
+.hydraulic-detail-section small{font-size:8px;letter-spacing:1px;color:#59bfe5;font-weight:700}
+.hydraulic-detail-section p{font-size:10px;line-height:1.65;color:#a2b3c0;margin:6px 0 0}
+.circuit-state-panel{display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.4fr);gap:18px;align-items:center;padding:17px;background:#0e1c2a;border:1px solid #1d3346;border-radius:8px}
+.circuit-state-panel h3,.circuit-learning-card h3{font:600 17px 'Space Grotesk';margin:7px 0}
+.circuit-state-panel>div:first-child p{font-size:10px;color:#8fa4b5;line-height:1.6;margin:0}
+.circuit-state-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.circuit-state-readouts>div,.circuit-actuator-chip{display:flex;align-items:center;gap:9px;padding:11px;background:#122638;border:1px solid #263f53;border-radius:6px;color:#58c6ec;min-width:0}
+.circuit-state-readouts small,.circuit-state-readouts b,.circuit-actuator-chip small,.circuit-actuator-chip b{display:block}
+.circuit-state-readouts small,.circuit-actuator-chip small{font-size:7px;letter-spacing:.8px;color:#7e98aa}
+.circuit-state-readouts b,.circuit-actuator-chip b{font-size:9px;color:#d8e5ed;margin-top:4px;line-height:1.4}
+.circuit-actuator-chip{grid-column:1/-1}
+.circuit-learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.circuit-learning-card{padding:18px;background:#0e1c2a;border:1px solid #1d3346;border-radius:8px}
+.circuit-learning-card ol{padding-left:18px;margin:12px 0 0}
+.circuit-learning-card li,.circuit-learning-card p{font-size:10px;line-height:1.75;color:#9aafbe;margin:7px 0}
+.circuit-learning-card p b{color:#dce8ef}
+.hydraulic-caution{padding:10px;background:#172a38;border-left:2px solid #d3a747;border-radius:3px;color:#d7c28c!important}
+.circuit-safety-note{display:flex;align-items:flex-start;gap:11px;padding:13px;background:#2a2418;border:1px solid #5b4825;border-radius:7px;color:#e3bb63}
+.circuit-safety-note svg{flex-shrink:0;margin-top:2px}
+.circuit-safety-note p{font-size:9px;line-height:1.7;color:#d6c59f;margin:0}
+@media(max-width:900px){.circuit-state-panel{grid-template-columns:1fr}.circuit-state-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.circuit-control-panel{align-items:stretch}.circuit-control-group,.circuit-control-group select{width:100%;min-width:0}.circuit-control-panel .circuit-actions{margin-left:0}.circuit-state-readouts{grid-template-columns:1fr}.circuit-learning-grid{grid-template-columns:1fr}.circuit-svg{min-width:620px}.circuit-status{white-space:normal}}
