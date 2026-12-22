@@ -129,7 +129,7 @@ export default function HydraulicCircuit() {
               </defs>
 
               {/* Succión: depósito -> bomba */}
-              <path className="hyd-pipe hyd-suction" d="M145 390 V455 H275 V350" />
+              <path className="hyd-pipe hyd-suction" d="M145 405 V455 H275 V350" />
               {/* Presión: bomba -> distribuidora */}
               <path className="hyd-pipe hyd-pressure" d="M325 300 V175 H515" markerEnd="url(#hyd-arrow-pressure)" />
               {/* Derivación de alivio: presión -> depósito */}
@@ -138,7 +138,7 @@ export default function HydraulicCircuit() {
               <path className="hyd-pipe hyd-pressure hyd-work-a" d="M625 185 H760 V205" markerEnd="url(#hyd-arrow-pressure)" />
               <path className="hyd-pipe hyd-return hyd-work-b" d="M625 265 H715 V300 H760" markerEnd="url(#hyd-arrow-return)" />
               {/* Retorno T: distribuidora -> filtro -> enfriador -> depósito */}
-              <path className="hyd-pipe hyd-return" d="M570 325 V425 H815 V455 H145" markerEnd="url(#hyd-arrow-return)" />
+              <path className="hyd-pipe hyd-return" d="M570 325 V425 H815 V455 H145 V390" markerEnd="url(#hyd-arrow-return)" />
               <path className="hyd-pipe hyd-return" d="M815 425 V455" />
 
               <g className="hyd-flow-particles">
@@ -148,27 +148,27 @@ export default function HydraulicCircuit() {
                 <circle r="5"><animateMotion dur="3.5s" repeatCount="indefinite" path="M570 325 V425 H815 V455 H145" /></circle>
               </g>
 
-              <g className="hyd-symbol" onClick={() => setSelected('tank')} role="button" tabIndex={0} aria-label="Seleccionar depósito" onKeyDown={(event) => event.key === 'Enter' && setSelected('tank')}>
+              <g className={'hyd-symbol '+(selected === 'tank' ? 'is-selected' : '')} onClick={() => setSelected('tank')} role="button" tabIndex={0} aria-label="Seleccionar depósito" onKeyDown={(event) => event.key === 'Enter' && setSelected('tank')}>
                 <rect x="75" y="355" width="140" height="75" rx="8" />
                 <path d="M92 380 H198 M92 390 H198" />
                 <text x="145" y="415" textAnchor="middle">DEPÓSITO</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('suction')} role="button" tabIndex={0} aria-label="Seleccionar filtro de succión" onKeyDown={(event) => event.key === 'Enter' && setSelected('suction')}>
+              <g className={'hyd-symbol '+(selected === 'suction' ? 'is-selected' : '')} onClick={() => setSelected('suction')} role="button" tabIndex={0} aria-label="Seleccionar filtro de succión" onKeyDown={(event) => event.key === 'Enter' && setSelected('suction')}>
                 <rect x="245" y="435" width="60" height="40" rx="5" />
                 <path d="M253 443 L297 467 M297 443 L253 467" />
                 <text x="275" y="495" textAnchor="middle">SUCCIÓN</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('pump')} role="button" tabIndex={0} aria-label="Seleccionar bomba hidráulica" onKeyDown={(event) => event.key === 'Enter' && setSelected('pump')}>
+              <g className={'hyd-symbol '+(selected === 'pump' ? 'is-selected' : '')} onClick={() => setSelected('pump')} role="button" tabIndex={0} aria-label="Seleccionar bomba hidráulica" onKeyDown={(event) => event.key === 'Enter' && setSelected('pump')}>
                 <circle cx="325" cy="325" r="34" />
                 <path d="M310 340 L342 325 L310 310 Z" />
                 <text x="325" y="380" textAnchor="middle">BOMBA</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('relief')} role="button" tabIndex={0} aria-label="Seleccionar válvula limitadora de presión" onKeyDown={(event) => event.key === 'Enter' && setSelected('relief')}>
+              <g className={'hyd-symbol '+(selected === 'relief' ? 'is-selected' : '')} onClick={() => setSelected('relief')} role="button" tabIndex={0} aria-label="Seleccionar válvula limitadora de presión" onKeyDown={(event) => event.key === 'Enter' && setSelected('relief')}>
                 <rect x="375" y="70" width="90" height="50" rx="5" />
                 <path d="M390 108 L450 82 M435 82 L450 82 L450 97" />
                 <text x="420" y="58" textAnchor="middle">ALIVIO</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('valve')} role="button" tabIndex={0} aria-label="Seleccionar válvula distribuidora" onKeyDown={(event) => event.key === 'Enter' && setSelected('valve')}>
+              <g className={'hyd-symbol '+(selected === 'valve' ? 'is-selected' : '')} onClick={() => setSelected('valve')} role="button" tabIndex={0} aria-label="Seleccionar válvula distribuidora" onKeyDown={(event) => event.key === 'Enter' && setSelected('valve')}>
                 <rect x="515" y="145" width="110" height="150" rx="6" />
                 <path d="M570 145 V295 M515 220 H625 M530 205 L555 180 M585 260 L610 235" />
                 <text x="570" y="315" textAnchor="middle">DISTRIBUIDORA</text>
@@ -180,12 +180,12 @@ export default function HydraulicCircuit() {
                 <text x="837" y="330" textAnchor="middle">{operation === 'idle' ? 'CILINDRO' : actuatorNames[operation].toUpperCase()}</text>
                 <text x="837" y="348" textAnchor="middle">DOBLE EFECTO</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('returnFilter')} role="button" tabIndex={0} aria-label="Seleccionar filtro de retorno" onKeyDown={(event) => event.key === 'Enter' && setSelected('returnFilter')}>
+              <g className={'hyd-symbol '+(selected === 'returnFilter' ? 'is-selected' : '')} onClick={() => setSelected('returnFilter')} role="button" tabIndex={0} aria-label="Seleccionar filtro de retorno" onKeyDown={(event) => event.key === 'Enter' && setSelected('returnFilter')}>
                 <rect x="690" y="405" width="85" height="45" rx="5" />
                 <path d="M700 415 L765 440 M765 415 L700 440" />
                 <text x="732" y="475" textAnchor="middle">FILTRO</text>
               </g>
-              <g className="hyd-symbol" onClick={() => setSelected('cooler')} role="button" tabIndex={0} aria-label="Seleccionar enfriador" onKeyDown={(event) => event.key === 'Enter' && setSelected('cooler')}>
+              <g className={'hyd-symbol '+(selected === 'cooler' ? 'is-selected' : '')} onClick={() => setSelected('cooler')} role="button" tabIndex={0} aria-label="Seleccionar enfriador" onKeyDown={(event) => event.key === 'Enter' && setSelected('cooler')}>
                 <rect x="825" y="405" width="90" height="45" rx="5" />
                 <path d="M840 415 V440 M855 415 V440 M870 415 V440 M885 415 V440" />
                 <text x="870" y="475" textAnchor="middle">ENFRIADOR</text>
