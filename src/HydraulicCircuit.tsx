@@ -136,7 +136,7 @@ export default function HydraulicCircuit() {
                 aria-label="Animación ilustrativa del recorrido del fluido sobre el diagrama hidráulico"
               >
                 <defs>
-                  <filter id="flow-glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  <filter id="flow-glow"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                 </defs>
                 {/* Alimentación desde la bomba hasta la entrada P de la válvula distribuidora. */}
                 <path className="flow-route flow-pressure-route" d="M220 730 V500 H380 V665 H690 V540 V455" />
@@ -147,8 +147,8 @@ export default function HydraulicCircuit() {
                 {/* Retorno desde T hacia filtro, enfriador y depósito. */}
                 <path className="flow-route flow-return-route" d="M735 540 V660 H980 V880 H650 H450 V930 H420" />
                 <g className="flow-particles">
-                  <circle r="8"><animateMotion dur="5s" repeatCount="indefinite" path="M220 730 V500 H380 V665 H690 V540 V455"/></circle>
-                  <circle r="7"><animateMotion dur="3.5s" repeatCount="indefinite" path={direction === 'extend' ? "M670 455 V355 V290 H640 V230" : "M800 455 V355 V230"}/></circle>
+                  <circle r="3.5"><animateMotion dur="5s" repeatCount="indefinite" path="M220 730 V500 H380 V665 H690 V540 V455"/></circle>
+                  <circle r="3"><animateMotion dur="3.5s" repeatCount="indefinite" path={direction === 'extend' ? "M670 455 V355 V290 H640 V230" : "M800 455 V355 V230"}/></circle>
                   <circle r="7"><animateMotion dur="5.5s" repeatCount="indefinite" path="M735 540 V660 H980 V880 H650 H450 V930 H420"/></circle>
                 </g>
               </svg>
