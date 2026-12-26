@@ -109,7 +109,7 @@
 @media(max-width:600px){.scene-mode-switch{top:9px;left:9px}.scene-mode{padding:7px 9px;font-size:8px}.scene-xray-label{top:52px;left:9px}}
 
 
-/* Explorador inmersivo a pantalla completa y recorrido WASD */
+/* Explorador 3D inmersivo a pantalla completa */
 html:has(.explorer-fullscreen),body:has(.explorer-fullscreen),body:has(.explorer-fullscreen) #root{width:100%;height:100%;margin:0;overflow:hidden}
 .app-shell.explorer-fullscreen{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;min-height:0;overflow:hidden;background:#07111b}
 .app-shell.explorer-fullscreen>.sidebar,.app-shell.explorer-fullscreen>.main>.topbar,.app-shell.explorer-fullscreen>.main>.footer{display:none!important}
@@ -124,13 +124,10 @@ html:has(.explorer-fullscreen),body:has(.explorer-fullscreen),body:has(.explorer
 .immersive-exit:hover{border-color:#e0b13d;color:#f2c75e}
 .immersive-brand{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:1.3px;color:#f0c34e}
 .immersive-brand span{color:#91a8b8;font-size:9px;font-weight:500}
-.immersive-controls{position:absolute;z-index:8;top:76px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.immersive-controls{position:absolute;z-index:8;top:76px;left:18px;right:18px;display:flex;align-items:center;justify-content:flex-start;pointer-events:none}
 .immersive-controls>*{pointer-events:auto}
 .immersive-controls .scene-mode-switch{position:static}
-.walk-toggle{border:1px solid #d3a83f;background:#172b37e8;color:#f3c64d;border-radius:5px;padding:10px 14px;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
-.walk-toggle.active{background:#d3a83f;color:#101b23}
-.walk-instructions{position:absolute;z-index:7;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #44647a;background:#071827e8;color:#cce5f1;border-radius:5px;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:1px;text-align:center;white-space:nowrap;pointer-events:none}
 .immersive-scene .scene-hint{bottom:17px;left:18px}
 .immersive-scene .scene-tag{bottom:17px;right:18px}
 .immersive-scene .scene-xray-label{top:132px;left:18px}
-@media(max-width:650px){.immersive-topbar{padding:10px}.immersive-brand{display:none}.immersive-controls{top:58px;left:10px;right:10px}.immersive-exit{font-size:8px;padding:8px}.walk-toggle{font-size:8px;padding:9px}.walk-instructions{bottom:50px;width:calc(100% - 24px);white-space:normal;font-size:8px}.immersive-scene .scene-tag{display:none}}
+@media(max-width:650px){.immersive-topbar{padding:10px}.immersive-brand{display:none}.immersive-controls{top:58px;left:10px;right:10px}.immersive-exit{font-size:8px;padding:8px}.immersive-scene .scene-tag{display:none}}
