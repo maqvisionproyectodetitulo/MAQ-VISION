@@ -21,7 +21,7 @@ function LoadingModel() {
   return <Html center><div style={{ color: '#d7e7f0', background: '#102638', border: '1px solid #31546a', borderRadius: 8, padding: '12px 16px', fontSize: 12, whiteSpace: 'nowrap' }}>Cargando modelo 3D...</div></Html>;
 }
 
-export default function ExcavatorScene({ selected, onSelect, exploded }: Props) {
+export default function ExcavatorScene() {
   return (
     <div className="scene">
       <Canvas shadows camera={{ position: [5, 3.5, 6], fov: 42 }}>
