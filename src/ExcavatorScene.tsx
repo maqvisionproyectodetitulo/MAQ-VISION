@@ -1,6 +1,6 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Html, PointerLockControls, useGLTF, useTexture } from '@react-three/drei';
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
+import { Bounds, Environment, Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { Box3, SRGBColorSpace, Vector3 } from 'three';
 
 const MODEL_PATH = `${import.meta.env.BASE_URL}models/MAQ-VISION_normal.glb`;
@@ -65,6 +65,7 @@ function ExcavatorModel({ xray }: { xray: boolean }) {
           material.opacity = material.userData.maqOriginalOpacity;
           material.depthWrite = true;
         }
+        // En Rayos X los componentes hidráulicos y de potencia conservan su aspecto sólido.
         if (xray && isHydraulicOrPower) {
           material.transparent = false;
           material.opacity = 1;
@@ -75,49 +76,7 @@ function ExcavatorModel({ xray }: { xray: boolean }) {
     });
   }, [model, xray]);
 
-  return <primitive object={model} />;
-}
-
-function WalkMovement({ enabled }: { enabled: boolean }) {
-  const { camera } = useThree();
-  const keys = useRef<Record<string, boolean>>({});
-  const direction = useMemo(() => new Vector3(), []);
-  const right = useMemo(() => new Vector3(), []);
-  const move = useMemo(() => new Vector3(), []);
-  const speed = 4.5;
-
-  useEffect(() => {
-    const down = (event: KeyboardEvent) => { keys.current[event.key.toLowerCase()] = true; };
-    const up = (event: KeyboardEvent) => { keys.current[event.key.toLowerCase()] = false; };
-    const clear = () => { keys.current = {}; };
-    window.addEventListener('keydown', down);
-    window.addEventListener('keyup', up);
-    window.addEventListener('blur', clear);
-    return () => {
-      window.removeEventListener('keydown', down);
-      window.removeEventListener('keyup', up);
-      window.removeEventListener('blur', clear);
-    };
-  }, []);
-
-  useFrame((_, delta) => {
-    if (!enabled || !document.pointerLockElement) return;
-    camera.getWorldDirection(direction);
-    direction.y = 0;
-    direction.normalize();
-    right.crossVectors(direction, camera.up).normalize();
-    move.set(0, 0, 0);
-    if (keys.current.w) move.add(direction);
-    if (keys.current.s) move.sub(direction);
-    if (keys.current.d) move.add(right);
-    if (keys.current.a) move.sub(right);
-    if (move.lengthSq() > 0) {
-      move.normalize().multiplyScalar(speed * Math.min(delta, 0.05));
-      camera.position.add(move);
-      camera.position.y = -1.1;
-    }
-  });
-  return null;
+  return <Bounds fit clip observe margin={1.25}><primitive object={model} /></Bounds>;
 }
 
 function LoadingModel() {
@@ -126,13 +85,9 @@ function LoadingModel() {
 
 export default function ExcavatorScene({ onExit }: { onExit: () => void }) {
   const [xray, setXray] = useState(false);
-  const [walking, setWalking] = useState(false);
-  const [locked, setLocked] = useState(false);
-  const controls = useRef<any>(null);
-
   return (
     <div className={xray ? 'scene immersive-scene scene-xray' : 'scene immersive-scene'}>
-      <Canvas shadows camera={{ position: [0, -1.1, 11], fov: 72 }}>
+      <Canvas shadows camera={{ position: [5, 3.5, 6], fov: 42 }}>
         <ambientLight intensity={1.15} />
         <directionalLight position={[-8, 14, 7]} intensity={2.4} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} />
         <Suspense fallback={<LoadingModel />}>
@@ -140,27 +95,20 @@ export default function ExcavatorScene({ onExit }: { onExit: () => void }) {
           <ExcavatorModel xray={xray} />
           <Environment preset="forest" />
         </Suspense>
-        {walking
-          ? <><PointerLockControls ref={controls} onLock={() => setLocked(true)} onUnlock={() => setLocked(false)} /><WalkMovement enabled={walking} /></>
-          : <></>}
+        <OrbitControls makeDefault enableDamping minDistance={2} maxDistance={30} />
       </Canvas>
-
       <div className="immersive-topbar">
         <button className="immersive-exit" onClick={onExit}>← SALIR DEL EXPLORADOR</button>
-        <div className="immersive-brand">MAQ-VISION <span>· EXPLORACIÓN DE TERRENO</span></div>
+        <div className="immersive-brand">MAQ-VISION <span>· EXPLORADOR 3D</span></div>
       </div>
       <div className="immersive-controls">
         <div className="scene-mode-switch" role="group" aria-label="Modo de visualización">
           <button className={!xray ? 'scene-mode active' : 'scene-mode'} onClick={() => setXray(false)}>Vista normal</button>
           <button className={xray ? 'scene-mode active' : 'scene-mode'} onClick={() => setXray(true)}>Rayos X</button>
         </div>
-        <button className={walking ? 'walk-toggle active' : 'walk-toggle'} onClick={() => { setWalking(v => !v); setLocked(false); }}>
-          {walking ? 'Salir de recorrido' : 'Entrar en recorrido'}
-        </button>
       </div>
-      {walking && <div className="walk-instructions">{locked ? 'W A S D · MOVERSE  |  MOUSE · MIRAR  |  ESC · LIBERAR CURSOR' : 'HAZ CLIC EN LA ESCENA PARA ACTIVAR LA CÁMARA · W A S D PARA CAMINAR'}</div>}
       {xray && <div className="scene-xray-label">VISTA INTERIOR · CUBIERTAS TRANSPARENTES</div>}
-      {!walking && <div className="scene-hint">ARRASTRA PARA MIRAR · RUEDA PARA ZOOM NO DISPONIBLE EN RECORRIDO</div>}
+      <div className="scene-hint">ARRASTRA PARA ROTAR · RUEDA PARA ZOOM</div>
       <div className="scene-tag">MODELO 3D GLB · MAQ-VISION</div>
     </div>
   );
