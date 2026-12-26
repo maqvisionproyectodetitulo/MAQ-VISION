@@ -18,20 +18,20 @@ function TerrainBackdrop() {
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.55, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.05, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <primitive object={earth} attach="material" />
       </mesh>
-      <mesh position={[-13, -0.3, -19]} scale={[17, 5, 7]}>
+      <mesh position={[-13, -1.0, -19]} scale={[17, 5, 7]}>
         <sphereGeometry args={[1, 24, 16]} />
         <primitive object={hill} attach="material" />
       </mesh>
-      <mesh position={[13, -0.5, -22]} scale={[19, 6, 8]}>
+      <mesh position={[13, -1.0, -22]} scale={[19, 6, 8]}>
         <sphereGeometry args={[1, 24, 16]} />
         <primitive object={grass} attach="material" />
       </mesh>
       {trees.map(([x, z, h], i) => (
-        <group key={i} position={[x, -1.55, z]}>
+        <group key={i} position={[x, -2.05, z]}>
           <mesh position={[0, h * 0.28, 0]} castShadow>
             <cylinderGeometry args={[0.12, 0.2, h * 0.56, 7]} />
             <primitive object={trunk} attach="material" />
