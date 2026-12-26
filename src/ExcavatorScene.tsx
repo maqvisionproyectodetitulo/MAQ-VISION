@@ -51,19 +51,19 @@ function ExcavatorModel({ xray }: { xray: boolean }) {
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       materials.forEach((material: any) => {
         if (!material) return;
+        if (material.userData?.maqOriginalTransparent === undefined) {
+          material.userData.maqOriginalTransparent = material.transparent;
+          material.userData.maqOriginalOpacity = material.opacity;
+        }
         if (xray && isOuterCover) {
           material.transparent = true;
           material.opacity = 0.12;
           material.depthWrite = false;
           material.side = 2;
         } else {
-          material.transparent = material.userData?.maqOriginalTransparent ?? material.transparent;
-          material.opacity = material.userData?.maqOriginalOpacity ?? 1;
+          material.transparent = material.userData.maqOriginalTransparent;
+          material.opacity = material.userData.maqOriginalOpacity;
           material.depthWrite = true;
-          if (material.userData?.maqOriginalTransparent === undefined) {
-            material.userData.maqOriginalTransparent = material.transparent;
-            material.userData.maqOriginalOpacity = material.opacity;
-          }
         }
         // En Rayos X los componentes hidráulicos y de potencia conservan su aspecto sólido.
         if (xray && isHydraulicOrPower) {
