@@ -1,78 +1,23 @@
 import { Canvas } from '@react-three/fiber';
-import { Bounds, Environment, Html, OrbitControls, useGLTF } from '@react-three/drei';
-import { Suspense, useMemo } from 'react';
-import { Box3, DataTexture, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three';
+import { Bounds, Environment, Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei';
+import { Suspense, useEffect, useMemo } from 'react';
+import { useThree } from '@react-three/fiber';
+import { Box3, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three';
 
-function TerrainBackdrop() {
-  const soilTexture = useMemo(() => {
-    const size = 256;
-    const data = new Uint8Array(size * size * 4);
-    let seed = 42;
-    const random = () => {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    };
-    for (let i = 0; i < size * size; i++) {
-      const grain = Math.floor(random() * 34);
-      const fleck = random() > 0.985 ? 24 : 0;
-      data[i * 4] = 112 + grain + fleck;
-      data[i * 4 + 1] = 91 + grain + fleck;
-      data[i * 4 + 2] = 66 + grain;
-      data[i * 4 + 3] = 255;
-    }
-    const texture = new DataTexture(data, size, size);
-    texture.wrapS = RepeatWrapping;
-    texture.wrapT = RepeatWrapping;
-    texture.repeat.set(10, 10);
+function PhotographicBackdrop() {
+  const texture = useTexture(`${import.meta.env.BASE_URL}paisaje.png`);
+  const { scene } = useThree();
+
+  useEffect(() => {
     texture.colorSpace = SRGBColorSpace;
     texture.needsUpdate = true;
-    return texture;
-  }, []);
+    scene.background = texture;
+    return () => {
+      if (scene.background === texture) scene.background = null;
+    };
+  }, [scene, texture]);
 
-  const earth = useMemo(() => new MeshStandardMaterial({ map: soilTexture, color: '#b3a18a', roughness: 1 }), [soilTexture]);
-  const hill = useMemo(() => new MeshStandardMaterial({ color: '#536b55', roughness: 1 }), []);
-  const trunk = useMemo(() => new MeshStandardMaterial({ color: '#554333', roughness: 1 }), []);
-  const foliage = useMemo(() => new MeshStandardMaterial({ color: '#35513b', roughness: 1 }), []);
-  const foliageLight = useMemo(() => new MeshStandardMaterial({ color: '#496746', roughness: 1 }), []);
-
-  const trees = [
-    [-13, -15, 2.8], [-10, -18, 3.4], [-6, -17, 2.7],
-    [7, -19, 3.1], [11, -16, 3.5], [15, -13, 2.8],
-    [-15, -7, 2.5], [16, -6, 2.7], [19, -17, 3.2],
-  ] as const;
-
-  return (
-    <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.8, 0]} receiveShadow>
-        <planeGeometry args={[240, 240]} />
-        <primitive object={earth} attach="material" />
-      </mesh>
-      <mesh position={[-15, -1.6, -32]} scale={[24, 4.5, 8]}>
-        <sphereGeometry args={[1, 48, 32]} />
-        <primitive object={hill} attach="material" />
-      </mesh>
-      <mesh position={[18, -1.7, -36]} scale={[28, 5, 9]}>
-        <sphereGeometry args={[1, 48, 32]} />
-        <primitive object={hill} attach="material" />
-      </mesh>
-      {trees.map(([x, z, h], i) => (
-        <group key={i} position={[x, -2.8, z]}>
-          <mesh position={[0, h * 0.3, 0]} castShadow>
-            <cylinderGeometry args={[0.10, 0.18, h * 0.6, 12]} />
-            <primitive object={trunk} attach="material" />
-          </mesh>
-          <mesh position={[0, h * 0.72, 0]} scale={[0.72, 0.9, 0.72]} castShadow>
-            <sphereGeometry args={[h * 0.32, 16, 12]} />
-            <primitive object={foliage} attach="material" />
-          </mesh>
-          <mesh position={[0.13, h * 0.9, 0.08]} scale={[0.62, 0.72, 0.62]} castShadow>
-            <sphereGeometry args={[h * 0.29, 16, 12]} />
-            <primitive object={foliageLight} attach="material" />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
+  return null;
 }
 
 function ExcavatorModel() {
@@ -86,6 +31,7 @@ function ExcavatorModel() {
     const steel = new MeshStandardMaterial({ color: '#aeb9c2', metalness: 0.88, roughness: 0.24 });
     const glass = new MeshStandardMaterial({ color: '#173b50', metalness: 0.35, roughness: 0.16, transparent: true, opacity: 0.72 });
     const hose = new MeshStandardMaterial({ color: '#101316', metalness: 0.18, roughness: 0.82 });
+    const lampLens = new MeshStandardMaterial({ color: '#f4e8c5', emissive: '#b58a35', emissiveIntensity: 0.22, metalness: 0.18, roughness: 0.2 });
 
     clone.traverse((object) => {
       if (!(object as any).isMesh) return;
@@ -136,12 +82,10 @@ export default function ExcavatorScene() {
   return (
     <div className="scene">
       <Canvas shadows camera={{ position: [5, 3.5, 6], fov: 42 }}>
-        <color attach="background" args={['#b7cbd3']} />
-        <fog attach="fog" args={['#b7cbd3', 28, 95]} />
         <ambientLight intensity={1.15} />
         <directionalLight position={[-8, 14, 7]} intensity={2.4} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} />
         <Suspense fallback={<LoadingModel />}>
-          <TerrainBackdrop />
+          <PhotographicBackdrop />
           <ExcavatorModel />
           <Environment preset="forest" />
         </Suspense>
