@@ -90,9 +90,11 @@ function ExcavatorModel() {
     clone.traverse((object) => {
       if (!(object as any).isMesh) return;
       const mesh = object as any;
-      const name = mesh.name.toUpperCase();
+      const originalMaterials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const materialNames = originalMaterials.map((material: any) => material?.name ?? '').join(' ').toUpperCase();
+      const name = (mesh.name + ' ' + materialNames).toUpperCase();
 
-      if (/GLASS|WINDSHIELD/.test(name)) mesh.material = glass;
+      if (/GLASS|WINDSHIELD|WINDOW|WIN\b|CRISTAL|VIDRIO|CAB_GLAZ|GLAZING/.test(name)) mesh.material = glass;
       else if (/PISTON|PISTON_ROD|CYLINDER_BARREL|HYDRAULIC_HOSE|HOSE/.test(name)) mesh.material = /PISTON/.test(name) ? steel : hose;
       else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|STEP|TOOTH|CUTTING_EDGE/.test(name)) mesh.material = track;
       else if (/PIN|ROD|HUB|CAP|WIPER/.test(name)) mesh.material = steel;
