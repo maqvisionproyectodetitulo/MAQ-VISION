@@ -2,8 +2,6 @@ import { Canvas } from '@react-three/fiber';
 import { Bounds, Center, Environment, Html, OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useMemo } from 'react';
 
-type Props = { selected: string; onSelect: (id: string) => void; exploded: boolean };
-
 function ExcavatorModel() {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/excavadora.glb`);
   const model = useMemo(() => scene.clone(true), [scene]);
