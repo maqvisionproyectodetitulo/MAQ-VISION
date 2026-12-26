@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber';
-import { Bounds, Center, Environment, Html, OrbitControls, useGLTF } from '@react-three/drei';
+import { Bounds, Environment, Html, OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useMemo } from 'react';
-import { DataTexture, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace } from 'three';
+import { Box3, DataTexture, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector3 } from 'three';
 
 function TerrainBackdrop() {
   const soilTexture = useMemo(() => {
@@ -23,7 +23,7 @@ function TerrainBackdrop() {
     const texture = new DataTexture(data, size, size);
     texture.wrapS = RepeatWrapping;
     texture.wrapT = RepeatWrapping;
-    texture.repeat.set(18, 18);
+    texture.repeat.set(10, 10);
     texture.colorSpace = SRGBColorSpace;
     texture.needsUpdate = true;
     return texture;
@@ -103,15 +103,24 @@ function ExcavatorModel() {
       mesh.receiveShadow = true;
     });
 
+    // Ajustar la altura real del modelo usando su caja envolvente.
+    // La cara inferior de las orugas queda exactamente sobre el plano del terreno.
+    clone.updateMatrixWorld(true);
+    const bounds = new Box3().setFromObject(clone);
+    const center = new Vector3();
+    bounds.getCenter(center);
+    clone.position.x -= center.x;
+    clone.position.z -= center.z;
+    clone.position.y += -2.8 - bounds.min.y;
+    clone.updateMatrixWorld(true);
+
     return clone;
   }, [scene]);
 
   return (
     <Bounds fit clip observe margin={1.25}>
-      <group position={[0, 0.85, 0]}>
-        <Center>
-          <primitive object={model} />
-        </Center>
+      <group position={[0, 0, 0]}>
+        <primitive object={model} />
       </group>
     </Bounds>
   );
