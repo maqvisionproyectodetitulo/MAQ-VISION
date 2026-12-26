@@ -1,48 +1,73 @@
 import { Canvas } from '@react-three/fiber';
 import { Bounds, Center, Environment, Html, OrbitControls, useGLTF } from '@react-three/drei';
 import { Suspense, useMemo } from 'react';
-import { MeshStandardMaterial } from 'three';
+import { DataTexture, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace } from 'three';
 
 function TerrainBackdrop() {
-  const earth = useMemo(() => new MeshStandardMaterial({ color: '#756044', roughness: 1 }), []);
-  const grass = useMemo(() => new MeshStandardMaterial({ color: '#526447', roughness: 1 }), []);
-  const hill = useMemo(() => new MeshStandardMaterial({ color: '#455b48', roughness: 1 }), []);
-  const trunk = useMemo(() => new MeshStandardMaterial({ color: '#493a2b', roughness: 1 }), []);
-  const foliage = useMemo(() => new MeshStandardMaterial({ color: '#263f32', roughness: 1 }), []);
+  const soilTexture = useMemo(() => {
+    const size = 256;
+    const data = new Uint8Array(size * size * 4);
+    let seed = 42;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < size * size; i++) {
+      const grain = Math.floor(random() * 34);
+      const fleck = random() > 0.985 ? 24 : 0;
+      data[i * 4] = 112 + grain + fleck;
+      data[i * 4 + 1] = 91 + grain + fleck;
+      data[i * 4 + 2] = 66 + grain;
+      data[i * 4 + 3] = 255;
+    }
+    const texture = new DataTexture(data, size, size);
+    texture.wrapS = RepeatWrapping;
+    texture.wrapT = RepeatWrapping;
+    texture.repeat.set(18, 18);
+    texture.colorSpace = SRGBColorSpace;
+    texture.needsUpdate = true;
+    return texture;
+  }, []);
+
+  const earth = useMemo(() => new MeshStandardMaterial({ map: soilTexture, color: '#b3a18a', roughness: 1 }), [soilTexture]);
+  const hill = useMemo(() => new MeshStandardMaterial({ color: '#536b55', roughness: 1 }), []);
+  const trunk = useMemo(() => new MeshStandardMaterial({ color: '#554333', roughness: 1 }), []);
+  const foliage = useMemo(() => new MeshStandardMaterial({ color: '#35513b', roughness: 1 }), []);
+  const foliageLight = useMemo(() => new MeshStandardMaterial({ color: '#496746', roughness: 1 }), []);
 
   const trees = [
-    [-10, -8, 2.1], [-7, -11, 2.8], [-3.8, -12, 2.2],
-    [4.5, -12, 2.6], [8, -10, 2.2], [11, -7, 2.8],
-    [-12, -2, 1.9], [12, -2, 2.0],
+    [-13, -15, 2.8], [-10, -18, 3.4], [-6, -17, 2.7],
+    [7, -19, 3.1], [11, -16, 3.5], [15, -13, 2.8],
+    [-15, -7, 2.5], [16, -6, 2.7], [19, -17, 3.2],
   ] as const;
 
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.05, 0]} receiveShadow>
-        <planeGeometry args={[200, 200]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.8, 0]} receiveShadow>
+        <planeGeometry args={[240, 240]} />
         <primitive object={earth} attach="material" />
       </mesh>
-      <mesh position={[-13, -1.0, -19]} scale={[17, 5, 7]}>
-        <sphereGeometry args={[1, 24, 16]} />
+      <mesh position={[-15, -1.6, -32]} scale={[24, 4.5, 8]}>
+        <sphereGeometry args={[1, 48, 32]} />
         <primitive object={hill} attach="material" />
       </mesh>
-      <mesh position={[13, -1.0, -22]} scale={[19, 6, 8]}>
-        <sphereGeometry args={[1, 24, 16]} />
-        <primitive object={grass} attach="material" />
+      <mesh position={[18, -1.7, -36]} scale={[28, 5, 9]}>
+        <sphereGeometry args={[1, 48, 32]} />
+        <primitive object={hill} attach="material" />
       </mesh>
       {trees.map(([x, z, h], i) => (
-        <group key={i} position={[x, -2.05, z]}>
-          <mesh position={[0, h * 0.28, 0]} castShadow>
-            <cylinderGeometry args={[0.12, 0.2, h * 0.56, 7]} />
+        <group key={i} position={[x, -2.8, z]}>
+          <mesh position={[0, h * 0.3, 0]} castShadow>
+            <cylinderGeometry args={[0.10, 0.18, h * 0.6, 12]} />
             <primitive object={trunk} attach="material" />
           </mesh>
-          <mesh position={[0, h * 0.72, 0]} castShadow>
-            <coneGeometry args={[h * 0.34, h * 0.8, 8]} />
+          <mesh position={[0, h * 0.72, 0]} scale={[0.72, 0.9, 0.72]} castShadow>
+            <sphereGeometry args={[h * 0.32, 16, 12]} />
             <primitive object={foliage} attach="material" />
           </mesh>
-          <mesh position={[0, h * 1.02, 0]} castShadow>
-            <coneGeometry args={[h * 0.24, h * 0.62, 8]} />
-            <primitive object={foliage} attach="material" />
+          <mesh position={[0.13, h * 0.9, 0.08]} scale={[0.62, 0.72, 0.62]} castShadow>
+            <sphereGeometry args={[h * 0.29, 16, 12]} />
+            <primitive object={foliageLight} attach="material" />
           </mesh>
         </group>
       ))}
@@ -67,19 +92,12 @@ function ExcavatorModel() {
       const mesh = object as any;
       const name = mesh.name.toUpperCase();
 
-      if (/GLASS|WINDSHIELD/.test(name)) {
-        mesh.material = glass;
-      } else if (/PISTON|PISTON_ROD|CYLINDER_BARREL|HYDRAULIC_HOSE|HOSE/.test(name)) {
-        mesh.material = /PISTON/.test(name) ? steel : hose;
-      } else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|STEP|TOOTH|CUTTING_EDGE/.test(name)) {
-        mesh.material = track;
-      } else if (/PIN|ROD|HUB|CAP|WIPER/.test(name)) {
-        mesh.material = steel;
-      } else if (/CAB_WINDOW_PILLAR|MULLION|SEAT|VENT_SLAT|VENT_PANEL|EXHAUST|COUNTERWEIGHT|FRAME/.test(name)) {
-        mesh.material = dark;
-      } else {
-        mesh.material = yellow;
-      }
+      if (/GLASS|WINDSHIELD/.test(name)) mesh.material = glass;
+      else if (/PISTON|PISTON_ROD|CYLINDER_BARREL|HYDRAULIC_HOSE|HOSE/.test(name)) mesh.material = /PISTON/.test(name) ? steel : hose;
+      else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|STEP|TOOTH|CUTTING_EDGE/.test(name)) mesh.material = track;
+      else if (/PIN|ROD|HUB|CAP|WIPER/.test(name)) mesh.material = steel;
+      else if (/CAB_WINDOW_PILLAR|MULLION|SEAT|VENT_SLAT|VENT_PANEL|EXHAUST|COUNTERWEIGHT|FRAME/.test(name)) mesh.material = dark;
+      else mesh.material = yellow;
 
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -90,9 +108,11 @@ function ExcavatorModel() {
 
   return (
     <Bounds fit clip observe margin={1.25}>
-      <Center>
-        <primitive object={model} />
-      </Center>
+      <group position={[0, 0.85, 0]}>
+        <Center>
+          <primitive object={model} />
+        </Center>
+      </group>
     </Bounds>
   );
 }
@@ -105,14 +125,14 @@ export default function ExcavatorScene() {
   return (
     <div className="scene">
       <Canvas shadows camera={{ position: [5, 3.5, 6], fov: 42 }}>
-        <color attach="background" args={['#a9c4d1']} />
-        <fog attach="fog" args={['#a9c4d1', 22, 65]} />
-        <ambientLight intensity={1.35} />
-        <directionalLight position={[5, 10, 5]} intensity={2.1} castShadow />
+        <color attach="background" args={['#b7cbd3']} />
+        <fog attach="fog" args={['#b7cbd3', 28, 95]} />
+        <ambientLight intensity={1.15} />
+        <directionalLight position={[-8, 14, 7]} intensity={2.4} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} />
         <Suspense fallback={<LoadingModel />}>
           <TerrainBackdrop />
           <ExcavatorModel />
-          <Environment preset="sunset" />
+          <Environment preset="forest" />
         </Suspense>
         <OrbitControls makeDefault enableDamping minDistance={2} maxDistance={30} />
       </Canvas>
