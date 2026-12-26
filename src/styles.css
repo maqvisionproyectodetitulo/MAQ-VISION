@@ -131,3 +131,16 @@ html:has(.explorer-fullscreen),body:has(.explorer-fullscreen),body:has(.explorer
 .immersive-scene .scene-tag{bottom:17px;right:18px}
 .immersive-scene .scene-xray-label{top:132px;left:18px}
 @media(max-width:650px){.immersive-topbar{padding:10px}.immersive-brand{display:none}.immersive-controls{top:58px;left:10px;right:10px}.immersive-exit{font-size:8px;padding:8px}.immersive-scene .scene-tag{display:none}}
+
+
+/* Selección interactiva de componentes en el explorador 3D */
+.mesh-selection-panel{position:absolute;z-index:9;top:132px;right:18px;width:min(340px,calc(100vw - 36px));max-height:calc(100dvh - 210px);overflow:auto;padding:18px;background:rgba(7,20,31,.94);border:1px solid #258db5;border-radius:9px;box-shadow:0 14px 38px #0008;backdrop-filter:blur(12px);color:#dce8ef}
+.mesh-selection-panel .mesh-panel-eyebrow{display:block;color:#62c9ed;font-size:8px;font-weight:700;letter-spacing:1.3px;padding-right:25px}
+.mesh-selection-panel h3{font:600 19px 'Space Grotesk',sans-serif;margin:9px 25px 4px 0;color:#f0f6fa}
+.mesh-selection-panel>small{display:block;color:#e0b84f;font-size:9px;margin-bottom:13px}
+.mesh-selection-panel>div{padding:9px 0;border-top:1px solid #233b4d}
+.mesh-selection-panel>div b{font-size:8px;letter-spacing:1px;color:#65c7e9}
+.mesh-selection-panel>div p,.mesh-selection-panel .mesh-panel-note{font-size:10px;line-height:1.65;color:#a9bac6;margin:5px 0 0}
+.mesh-panel-close{position:absolute;top:10px;right:11px;width:25px;height:25px;border:1px solid #385267;border-radius:5px;background:#142b3c;color:#dce8ef;font-size:19px;line-height:1;cursor:pointer}
+.mesh-panel-close:hover{border-color:#58c7eb;color:#7bdcff}
+@media(max-width:650px){.mesh-selection-panel{top:112px;right:9px;width:min(310px,calc(100vw - 18px));max-height:calc(100dvh - 190px);padding:13px}.mesh-selection-panel h3{font-size:16px}.mesh-selection-panel>div{padding:7px 0}}
