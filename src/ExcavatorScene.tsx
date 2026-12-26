@@ -1,7 +1,9 @@
 import { Canvas, useThree } from '@react-three/fiber';
 import { Bounds, Environment, Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei';
 import { Suspense, useEffect, useMemo } from 'react';
-import { Box3, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three';
+import { Box3, SRGBColorSpace, Vector3 } from 'three';
+
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/MAQ-VISION_normal.glb`;
 
 function PhotographicBackdrop() {
   const texture = useTexture(`${import.meta.env.BASE_URL}paisaje.png`);
@@ -20,39 +22,20 @@ function PhotographicBackdrop() {
 }
 
 function ExcavatorModel() {
-  const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/excavadora.glb`);
+  const { scene } = useGLTF(MODEL_PATH);
+
   const model = useMemo(() => {
+    // Se conserva la asignación original de materiales y texturas del archivo GLB.
     const clone = scene.clone(true);
 
-    const yellow = new MeshStandardMaterial({ color: '#f2b500', metalness: 0.28, roughness: 0.48 });
-    const dark = new MeshStandardMaterial({ color: '#252b31', metalness: 0.62, roughness: 0.58 });
-    const track = new MeshStandardMaterial({ color: '#171b20', metalness: 0.72, roughness: 0.72 });
-    const steel = new MeshStandardMaterial({ color: '#aeb9c2', metalness: 0.88, roughness: 0.24 });
-    const glass = new MeshStandardMaterial({ color: '#173b50', metalness: 0.35, roughness: 0.16, transparent: true, opacity: 0.72 });
-    const hose = new MeshStandardMaterial({ color: '#101316', metalness: 0.18, roughness: 0.82 });
-    const lampLens = new MeshStandardMaterial({ color: '#f4e8c5', emissive: '#b58a35', emissiveIntensity: 0.22, metalness: 0.18, roughness: 0.2 });
-
     clone.traverse((object) => {
-      if (!(object as any).isMesh) return;
-      const mesh = object as any;
-      const originalMaterials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      const materialNames = originalMaterials.map((material: any) => material?.name ?? '').join(' ').toUpperCase();
-      const name = (mesh.name + ' ' + materialNames).toUpperCase();
-
-      if (/HEADLIGHT|WORK.?LIGHT|LAMP|FOCO|FARO|LENTE/.test(name)) mesh.material = lampLens;
-      else if (/GLASS|WINDSHIELD|WINDOW|WIN\\b|CRISTAL|VIDRIO|CAB_GLAZ|GLAZING/.test(name)) mesh.material = glass;
-      else if (/PISTON|PISTON_ROD|CYLINDER_BARREL|HYDRAULIC_HOSE|HOSE/.test(name)) mesh.material = /PISTON/.test(name) ? steel : hose;
-      else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|TOOTH|CUTTING_EDGE/.test(name)) mesh.material = track;
-      else if (/WINDOW.?FRAME|PILLAR|MULLION|TRIM|SEAL|GASKET|RUBBER|MIRROR|WIPER|GRILLE|GRILL|VENT|EXHAUST|HANDLE|STEP|RAIL|SEAT|COUNTERWEIGHT|FRAME/.test(name)) mesh.material = dark;
-      else if (/PIN|ROD|HUB|CAP|BOLT|NUT/.test(name)) mesh.material = steel;
-      else mesh.material = yellow;
-
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      if ((object as any).isMesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
     });
 
-    // Ajustar la altura real del modelo usando su caja envolvente.
-    // La cara inferior de las orugas queda exactamente sobre el plano del terreno.
+    // Centrar el modelo y apoyar la parte inferior de las orugas en el terreno.
     clone.updateMatrixWorld(true);
     const bounds = new Box3().setFromObject(clone);
     const center = new Vector3();
@@ -75,7 +58,13 @@ function ExcavatorModel() {
 }
 
 function LoadingModel() {
-  return <Html center><div style={{ color: '#d7e7f0', background: '#102638', border: '1px solid #31546a', borderRadius: 8, padding: '12px 16px', fontSize: 12, whiteSpace: 'nowrap' }}>Cargando modelo 3D...</div></Html>;
+  return (
+    <Html center>
+      <div style={{ color: '#d7e7f0', background: '#102638', border: '1px solid #31546a', borderRadius: 8, padding: '12px 16px', fontSize: 12, whiteSpace: 'nowrap' }}>
+        Cargando modelo 3D...
+      </div>
+    </Html>
+  );
 }
 
 export default function ExcavatorScene() {
@@ -97,4 +86,4 @@ export default function ExcavatorScene() {
   );
 }
 
-useGLTF.preload(`${import.meta.env.BASE_URL}models/excavadora.glb`);
+useGLTF.preload(MODEL_PATH);
