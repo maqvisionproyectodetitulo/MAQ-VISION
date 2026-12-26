@@ -1,7 +1,6 @@
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { Bounds, Environment, Html, OrbitControls, useGLTF, useTexture } from '@react-three/drei';
 import { Suspense, useEffect, useMemo } from 'react';
-import { useThree } from '@react-three/fiber';
 import { Box3, MeshStandardMaterial, SRGBColorSpace, Vector3 } from 'three';
 
 function PhotographicBackdrop() {
@@ -40,11 +39,12 @@ function ExcavatorModel() {
       const materialNames = originalMaterials.map((material: any) => material?.name ?? '').join(' ').toUpperCase();
       const name = (mesh.name + ' ' + materialNames).toUpperCase();
 
-      if (/GLASS|WINDSHIELD|WINDOW|WIN\b|CRISTAL|VIDRIO|CAB_GLAZ|GLAZING/.test(name)) mesh.material = glass;
+      if (/HEADLIGHT|WORK.?LIGHT|LAMP|FOCO|FARO|LENTE/.test(name)) mesh.material = lampLens;
+      else if (/GLASS|WINDSHIELD|WINDOW|WIN\\b|CRISTAL|VIDRIO|CAB_GLAZ|GLAZING/.test(name)) mesh.material = glass;
       else if (/PISTON|PISTON_ROD|CYLINDER_BARREL|HYDRAULIC_HOSE|HOSE/.test(name)) mesh.material = /PISTON/.test(name) ? steel : hose;
-      else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|STEP|TOOTH|CUTTING_EDGE/.test(name)) mesh.material = track;
-      else if (/PIN|ROD|HUB|CAP|WIPER/.test(name)) mesh.material = steel;
-      else if (/CAB_WINDOW_PILLAR|MULLION|SEAT|VENT_SLAT|VENT_PANEL|EXHAUST|COUNTERWEIGHT|FRAME/.test(name)) mesh.material = dark;
+      else if (/TRACK|TREAD|IDLER|SPROCKET|ROLLER|UNDERCARRIAGE|TOOTH|CUTTING_EDGE/.test(name)) mesh.material = track;
+      else if (/WINDOW.?FRAME|PILLAR|MULLION|TRIM|SEAL|GASKET|RUBBER|MIRROR|WIPER|GRILLE|GRILL|VENT|EXHAUST|HANDLE|STEP|RAIL|SEAT|COUNTERWEIGHT|FRAME/.test(name)) mesh.material = dark;
+      else if (/PIN|ROD|HUB|CAP|BOLT|NUT/.test(name)) mesh.material = steel;
       else mesh.material = yellow;
 
       mesh.castShadow = true;
