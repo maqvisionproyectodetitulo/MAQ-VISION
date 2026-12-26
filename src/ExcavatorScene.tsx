@@ -130,17 +130,6 @@ export default function ExcavatorScene({ onExit }: { onExit: () => void }) {
   const [locked, setLocked] = useState(false);
   const controls = useRef<any>(null);
 
-  useEffect(() => {
-    const onLock = () => setLocked(true);
-    const onUnlock = () => setLocked(false);
-    document.addEventListener('pointerlockchange', onLock);
-    document.addEventListener('pointerlockchange', onUnlock);
-    return () => {
-      document.removeEventListener('pointerlockchange', onLock);
-      document.removeEventListener('pointerlockchange', onUnlock);
-    };
-  }, []);
-
   return (
     <div className={xray ? 'scene immersive-scene scene-xray' : 'scene immersive-scene'}>
       <Canvas shadows camera={{ position: [0, -1.1, 11], fov: 72 }}>
