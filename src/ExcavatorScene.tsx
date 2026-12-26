@@ -3,6 +3,53 @@ import { Bounds, Center, Environment, Html, OrbitControls, useGLTF } from '@reac
 import { Suspense, useMemo } from 'react';
 import { MeshStandardMaterial } from 'three';
 
+function TerrainBackdrop() {
+  const earth = useMemo(() => new MeshStandardMaterial({ color: '#756044', roughness: 1 }), []);
+  const grass = useMemo(() => new MeshStandardMaterial({ color: '#526447', roughness: 1 }), []);
+  const hill = useMemo(() => new MeshStandardMaterial({ color: '#455b48', roughness: 1 }), []);
+  const trunk = useMemo(() => new MeshStandardMaterial({ color: '#493a2b', roughness: 1 }), []);
+  const foliage = useMemo(() => new MeshStandardMaterial({ color: '#263f32', roughness: 1 }), []);
+
+  const trees = [
+    [-10, -8, 2.1], [-7, -11, 2.8], [-3.8, -12, 2.2],
+    [4.5, -12, 2.6], [8, -10, 2.2], [11, -7, 2.8],
+    [-12, -2, 1.9], [12, -2, 2.0],
+  ] as const;
+
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.55, 0]} receiveShadow>
+        <planeGeometry args={[200, 200]} />
+        <primitive object={earth} attach="material" />
+      </mesh>
+      <mesh position={[-13, -0.3, -19]} scale={[17, 5, 7]}>
+        <sphereGeometry args={[1, 24, 16]} />
+        <primitive object={hill} attach="material" />
+      </mesh>
+      <mesh position={[13, -0.5, -22]} scale={[19, 6, 8]}>
+        <sphereGeometry args={[1, 24, 16]} />
+        <primitive object={grass} attach="material" />
+      </mesh>
+      {trees.map(([x, z, h], i) => (
+        <group key={i} position={[x, -1.55, z]}>
+          <mesh position={[0, h * 0.28, 0]} castShadow>
+            <cylinderGeometry args={[0.12, 0.2, h * 0.56, 7]} />
+            <primitive object={trunk} attach="material" />
+          </mesh>
+          <mesh position={[0, h * 0.72, 0]} castShadow>
+            <coneGeometry args={[h * 0.34, h * 0.8, 8]} />
+            <primitive object={foliage} attach="material" />
+          </mesh>
+          <mesh position={[0, h * 1.02, 0]} castShadow>
+            <coneGeometry args={[h * 0.24, h * 0.62, 8]} />
+            <primitive object={foliage} attach="material" />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
 function ExcavatorModel() {
   const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/excavadora.glb`);
   const model = useMemo(() => {
@@ -12,13 +59,7 @@ function ExcavatorModel() {
     const dark = new MeshStandardMaterial({ color: '#252b31', metalness: 0.62, roughness: 0.58 });
     const track = new MeshStandardMaterial({ color: '#171b20', metalness: 0.72, roughness: 0.72 });
     const steel = new MeshStandardMaterial({ color: '#aeb9c2', metalness: 0.88, roughness: 0.24 });
-    const glass = new MeshStandardMaterial({
-      color: '#173b50',
-      metalness: 0.35,
-      roughness: 0.16,
-      transparent: true,
-      opacity: 0.72,
-    });
+    const glass = new MeshStandardMaterial({ color: '#173b50', metalness: 0.35, roughness: 0.16, transparent: true, opacity: 0.72 });
     const hose = new MeshStandardMaterial({ color: '#101316', metalness: 0.18, roughness: 0.82 });
 
     clone.traverse((object) => {
@@ -64,12 +105,14 @@ export default function ExcavatorScene() {
   return (
     <div className="scene">
       <Canvas shadows camera={{ position: [5, 3.5, 6], fov: 42 }}>
-        <color attach="background" args={['#0b1623']} />
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[5, 8, 5]} intensity={2.2} castShadow />
+        <color attach="background" args={['#a9c4d1']} />
+        <fog attach="fog" args={['#a9c4d1', 22, 65]} />
+        <ambientLight intensity={1.35} />
+        <directionalLight position={[5, 10, 5]} intensity={2.1} castShadow />
         <Suspense fallback={<LoadingModel />}>
+          <TerrainBackdrop />
           <ExcavatorModel />
-          <Environment preset="city" />
+          <Environment preset="sunset" />
         </Suspense>
         <OrbitControls makeDefault enableDamping minDistance={2} maxDistance={30} />
       </Canvas>
